@@ -16,10 +16,10 @@ export interface Project {
 }
 
 // Add the names of public GitHub repositories you want to fetch and display automatically
-const PUBLIC_GITHUB_REPOS = [
-  'jemPortfolio',
-  'Reckon'
-];
+// const PUBLIC_GITHUB_REPOS = [
+//   'jemPortfolio',
+//   'Reckon'
+// ];
 
 // Add any private repositories or manual projects here
 const MANUAL_PROJECTS: Project[] = [
@@ -182,32 +182,9 @@ export default function Projects() {
   const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Fetch more repos to ensure we catch the allowlisted ones
-    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`)
-      .then(res => res.json())
-      .then((data: any[]) => {
-        const fetchedProjects: Project[] = data
-          .filter(repo => PUBLIC_GITHUB_REPOS.includes(repo.name))
-          .map(repo => ({
-            id: repo.id.toString(),
-            title: repo.name,
-            description: repo.description || 'No description provided.',
-            date: new Date(repo.updated_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
-            tags: repo.topics && repo.topics.length > 0 ? repo.topics : (repo.language ? [repo.language] : []),
-            status: 'Completed', // Using 'Completed' as default for fetched repos
-            demoUrl: repo.homepage || undefined,
-            repoUrl: repo.html_url
-          }));
-        
-        setProjects([...MANUAL_PROJECTS]);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error("Failed to fetch GitHub repos", err);
-        // Fallback to manual projects if fetch fails
-        setProjects(MANUAL_PROJECTS);
-        setLoading(false);
-      });
+    // Currently only using manual projects
+    setProjects(MANUAL_PROJECTS);
+    setLoading(false);
   }, []);
 
   // Animate cards after data loads
