@@ -10,7 +10,7 @@ const YOUR_GITHUB   = 'https://github.com/jrmh08';
 // ─── PLACEHOLDER — update with your real story ────────
 const STORY_PARAGRAPHS = [
   "Hi, I'm Jeremiah — a software developer with a strong foundation in both front-end and back-end technologies. I'm passionate about creating efficient, visually appealing, and user-friendly solutions.",
-  "I'm currently pursuing a Bachelor of Science in Information Technology at the University of San Carlos, Talamban Campus, where I've honed my skills in programming, UI/UX design, and hardware servicing.",
+  "I graduated Bachelor of Science in Information Technology in July 2026 at the University of San Carlos, Talamban Campus, where I've honed my skills in programming, UI/UX design, and hardware servicing.",
   "My core traits include a positive attitude, attention to detail, and a deep willingness to learn new things. Whether working independently or as part of a team, I approach every challenge with flexibility and honest dedication.",
   "I am actively looking for opportunities to contribute my skills and adapt to the ever-evolving IT industry. If you're looking for a dedicated developer to join your team, let's connect!"
 ];
