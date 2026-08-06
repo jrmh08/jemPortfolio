@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { IconMail, IconGithub, IconLinkedin, IconCopy, IconCheck } from './Icons';
+import { useState, useEffect, useRef } from "react";
+import { animate, stagger } from "animejs";
+import { IconMail, IconGithub, IconLinkedin, IconCopy, IconCheck } from "./Icons";
 
 // ─── PLACEHOLDER — update these with your real info ───
 const YOUR_EMAIL    = 'juinio.jja@gmail.com';
@@ -36,6 +37,7 @@ const SKILL_GROUPS: { label: string; skills: string[] }[] = [
 
 export default function About() {
   const [copied, setCopied] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
 
   const handleCopyEmail = async () => {
     try {
@@ -47,26 +49,40 @@ export default function About() {
     }
   };
 
+  useEffect(() => {
+    if (sectionRef.current) {
+      const targets = sectionRef.current.querySelectorAll(".anime-init");
+      animate(targets, {
+        opacity: [0, 1],
+        translateY: [28, 0],
+        duration: 650,
+        delay: stagger(90, { start: 80 }),
+        ease: "outExpo",
+      });
+    }
+  }, []);
+
   return (
     <section
+      ref={sectionRef}
       id="section-about"
       aria-label="About me"
       className="section-scroll w-full flex-1 py-12 px-6"
     >
       <div className="max-w-3xl mx-auto flex flex-col gap-8">
         
-        {/* ── Section Header ────────────────────── */}
-        <div className="border-b border-border/60 pb-6">
+        {/* ── Section Header ───────────────────────── */}
+        <div className="anime-init border-b border-border/60 pb-6">
           <p className="text-xs font-bold uppercase tracking-wider text-accent mb-1 font-body">
             About
           </p>
-          <h2 className="text-3xl font-extrabold font-heading text-ink">
-            A bit about me
+          <h2 className="text-3xl font-extrabold font-heading">
+            <span className="gradient-text">A bit about me</span>
           </h2>
         </div>
 
-        {/* ── Story Paragraphs ──────────────────── */}
-        <div className="flex flex-col gap-4 text-ink-light leading-relaxed text-base font-body">
+        {/* ── Story Paragraphs ───────────────────────── */}
+        <div className="anime-init flex flex-col gap-4 text-ink-light leading-relaxed text-base font-body">
           {STORY_PARAGRAPHS.map((para, i) => (
             <p key={i}>
               {para}
@@ -74,8 +90,8 @@ export default function About() {
           ))}
         </div>
 
-        {/* ── Skills & Tools (Styled like card panels) ── */}
-        <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs flex flex-col gap-6 font-body">
+        {/* ── Skills & Tools ───────────────────────────── */}
+        <div className="anime-init glass-card rounded-2xl p-6 shadow-xs flex flex-col gap-6 font-body">
           <h3 className="text-xs font-bold uppercase tracking-wider text-muted-2">
             Skills &amp; Tools
           </h3>
@@ -100,8 +116,8 @@ export default function About() {
           </div>
         </div>
 
-        {/* ── Let's Connect Block ───────────────── */}
-        <div className="bg-surface border border-border rounded-2xl p-6 shadow-xs flex flex-col gap-6 font-body">
+        {/* ── Let's Connect Block ───────────────────────── */}
+        <div className="anime-init glass-card rounded-2xl p-6 shadow-xs flex flex-col gap-6 font-body">
           <div>
             <h3 className="text-xl font-bold font-heading text-ink mb-1.5">
               Let's connect

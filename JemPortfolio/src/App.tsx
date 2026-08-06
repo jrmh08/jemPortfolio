@@ -17,7 +17,7 @@ export default function App() {
       <main className="flex-1 w-full flex flex-col">
         {activeTab === 'home' && (
           <div className="animate-fade-in flex-1 flex flex-col">
-            <Home onViewWork={() => navigate('projects')} />
+            <Home onViewWork={() => navigate('projects')} onAbout={() => navigate('about')} />
           </div>
         )}
         {activeTab === 'about' && (

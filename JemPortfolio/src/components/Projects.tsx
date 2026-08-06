@@ -1,8 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
+import { animate, stagger } from 'animejs';
 import { IconExternalLink, IconCode, IconMoreVertical } from './Icons';
 
-// ─── PLACEHOLDER — replace with your real projects ────
-interface Project {
+const GITHUB_USERNAME = 'jrmh08';
+
+export interface Project {
   id: string;
   title: string;
   description: string;
@@ -13,84 +15,44 @@ interface Project {
   repoUrl?: string;
 }
 
-const PROJECTS: Project[] = [
+// Add the names of public GitHub repositories you want to fetch and display automatically
+const PUBLIC_GITHUB_REPOS = [
+  'jemPortfolio',
+  'Reckon'
+];
+
+// Add any private repositories or manual projects here
+const MANUAL_PROJECTS: Project[] = [
   {
-    id: 'project-1',
-    title: 'Project Alpha',
-    description: 'A full-stack web application for managing and visualising real-time data.',
-    date: 'May 2026',
-    tags: ['React', 'TypeScript', 'Node.js', 'PostgreSQL'],
-    status: 'Completed',
-    demoUrl: 'https://example.com',
-    repoUrl: 'https://github.com/yourhandle/project-alpha',
-  },
-  {
-    id: 'project-2',
-    title: 'Project Beta',
-    description: 'An open-source developer tool that accelerates CI/CD pipelines for engineering teams.',
+    id: 'private-project-1',
+    title: 'Learnly',
+    description: 'A Quiz Generator app made for enhanced learning.',
     date: 'Apr 2026',
-    tags: ['Python', 'FastAPI', 'Docker', 'Redis'],
+    tags: ['Node.js', 'TypeScript', 'Tailwind', 'Supabase', 'CSS'],
     status: 'Completed',
-    repoUrl: 'https://github.com/yourhandle/project-beta',
-  },
-  {
-    id: 'project-3',
-    title: 'Project Gamma',
-    description: 'A data visualisation dashboard that surfaces insights from large datasets for stakeholders.',
-    date: 'Mar 2026',
-    tags: ['Next.js', 'D3.js', 'Tailwind CSS', 'Vercel'],
-    status: 'In Progress',
-    demoUrl: 'https://example.com',
-    repoUrl: 'https://github.com/yourhandle/project-gamma',
-  },
-  {
-    id: 'project-4',
-    title: 'Project Delta',
-    description: 'A mobile-first task management app with offline-first design and smooth micro-interactions.',
-    date: 'Feb 2026',
-    tags: ['React Native', 'Expo', 'SQLite'],
-    status: 'In Progress',
-    repoUrl: 'https://github.com/yourhandle/project-delta',
-  },
-  {
-    id: 'project-5',
-    title: 'Project Epsilon',
-    description: 'A CLI tool for automated environment setup with a plugin system and REST API.',
-    date: 'Jan 2026',
-    tags: ['Go', 'Bash', 'GitHub Actions'],
-    status: 'Completed',
-    repoUrl: 'https://github.com/yourhandle/project-epsilon',
-  },
-  {
-    id: 'project-6',
-    title: 'Project Zeta',
-    description: 'An experimental WebAssembly renderer exploring real-time 3D scenes in the browser.',
-    date: 'Dec 2025',
-    tags: ['Rust', 'WebAssembly', 'Three.js'],
-    status: 'Concept',
-    demoUrl: 'https://example.com',
-    repoUrl: 'https://github.com/yourhandle/project-zeta',
-  },
+    // Omit repoUrl since it is private
+    demoUrl: 'https://learnly-study.vercel.app/',
+  }
 ];
 
 // ─── Status Badge ──────────────────────────────────────────
 function StatusBadge({ status }: { status: Project['status'] }) {
   if (status === 'Completed') {
     return (
-      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">
+      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 whitespace-nowrap">
         ✓ Done
       </span>
     );
   }
   if (status === 'In Progress') {
     return (
-      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-50 text-sky-700 border border-sky-200 whitespace-nowrap">
+      <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-sky-500/10 text-sky-400 border border-sky-500/30 whitespace-nowrap">
         ● Active
       </span>
     );
   }
   return (
-    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-bg text-muted-2 border border-border whitespace-nowrap">
+    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider bg-surface text-muted-2 border border-border whitespace-nowrap">
       Concept
     </span>
   );
@@ -111,7 +73,7 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       id={project.id}
-      className="bg-surface border border-border rounded-2xl p-6 flex flex-col gap-4 shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 relative group"
+      className="glass-card rounded-2xl p-6 flex flex-col gap-4 shadow-xs glow-card hover:-translate-y-1 transition-all duration-300 relative group"
       aria-label={project.title}
     >
       {/* 3-dot menu */}
@@ -189,7 +151,7 @@ function ProjectCard({ project }: { project: Project }) {
             target="_blank"
             rel="noopener noreferrer"
             id={`${project.id}-demo-link`}
-            className="flex-1 text-center flex items-center justify-center gap-2 text-sm py-2.5 px-3 bg-accent hover:bg-accent-hov text-white font-semibold rounded-xl shadow-sm transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            className="flex-1 text-center flex items-center justify-center gap-2 text-sm py-2.5 px-3 gradient-bg btn-glow text-white font-semibold rounded-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
           >
             <IconExternalLink className="w-4 h-4" />
             Live
@@ -214,6 +176,55 @@ function ProjectCard({ project }: { project: Project }) {
 
 // ─── Projects Page ──────────────────────────────────────
 export default function Projects() {
+  const [projects, setProjects] = useState<Project[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Fetch more repos to ensure we catch the allowlisted ones
+    fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?per_page=100`)
+      .then(res => res.json())
+      .then((data: any[]) => {
+        const fetchedProjects: Project[] = data
+          .filter(repo => PUBLIC_GITHUB_REPOS.includes(repo.name))
+          .map(repo => ({
+            id: repo.id.toString(),
+            title: repo.name,
+            description: repo.description || 'No description provided.',
+            date: new Date(repo.updated_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }),
+            tags: repo.topics && repo.topics.length > 0 ? repo.topics : (repo.language ? [repo.language] : []),
+            status: 'Completed', // Using 'Completed' as default for fetched repos
+            demoUrl: repo.homepage || undefined,
+            repoUrl: repo.html_url
+          }));
+        
+        setProjects([...MANUAL_PROJECTS]);
+        setLoading(false);
+      })
+      .catch(err => {
+        console.error("Failed to fetch GitHub repos", err);
+        // Fallback to manual projects if fetch fails
+        setProjects(MANUAL_PROJECTS);
+        setLoading(false);
+      });
+  }, []);
+
+  // Animate cards after data loads
+  useEffect(() => {
+    if (!loading && gridRef.current) {
+      const cards = gridRef.current.querySelectorAll('article');
+      animate(cards, {
+        opacity: [0, 1],
+        translateY: [40, 0],
+        scale: [0.94, 1],
+        duration: 600,
+        delay: stagger(80, { start: 50 }),
+        ease: 'outExpo',
+      });
+    }
+  }, [loading]);
+
   return (
     <section
       id="section-projects"
@@ -225,17 +236,19 @@ export default function Projects() {
         {/* ── Header ────────────────────── */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 border-b border-border/60 pb-8">
           <div>
-            <h1 className="text-4xl md:text-5xl font-extrabold font-heading text-ink tracking-tight">Portfolio</h1>
+            <h1 className="text-4xl md:text-5xl font-extrabold font-heading tracking-tight">
+              <span className="gradient-text">Portfolio</span>
+            </h1>
             <p className="text-base text-muted mt-2 font-body max-w-lg">
               A collection of my recent work, side projects, and open-source contributions.
             </p>
           </div>
           <a
-            href="https://github.com/yourhandle"
+            href={`https://github.com/${GITHUB_USERNAME}`}
             target="_blank"
             rel="noopener noreferrer"
             id="projects-github-link"
-            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-ink hover:bg-ink-light rounded-xl shadow-sm transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-ink-light border-2 border-border hover:border-accent hover:text-accent hover:bg-accent/5 rounded-xl transition-all duration-200 cursor-pointer hover:-translate-y-0.5"
           >
             <IconExternalLink className="w-4 h-4" />
             View all on GitHub
@@ -243,11 +256,17 @@ export default function Projects() {
         </div>
 
         {/* ── Project Cards Grid ──────────── */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
-        </div>
+        {loading ? (
+          <div className="flex justify-center items-center py-20">
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-accent"></div>
+          </div>
+        ) : (
+          <div ref={gridRef} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        )}
 
       </div>
     </section>
