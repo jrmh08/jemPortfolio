@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { animate, stagger, createTimer } from "animejs";
 import { IconArrowRight, IconLayers, IconCode, IconGithub, IconBookOpen } from "./Icons";
+import MyPic from "../assets/grad pic 4by5 cropped.jpg"
 
 const YOUR_NAME  = "Jeremiah Juinio";
 const YOUR_TITLE = "Software Developer & UI/UX Enthusiast";
@@ -74,6 +75,14 @@ export default function Home({ onViewWork, onAbout }: HomeProps) {
         <div className="anime-init inline-flex items-center gap-2 mb-8 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase bg-accent/10 text-accent border border-accent/25">
           <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse inline-block" aria-hidden="true" />
           Open to opportunities
+        </div>
+
+        <div className="pb-5">
+          <img
+            src={MyPic}
+            alt="Profile"
+            className="h-100 rounded-xl"
+          />
         </div>
 
         <h1 className="anime-init text-5xl sm:text-7xl md:text-8xl font-extrabold mb-5 leading-none tracking-tight font-heading">
