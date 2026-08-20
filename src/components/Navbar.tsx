@@ -39,7 +39,7 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
   };
 
   return (
-    <header className="glass sticky top-0 z-50 w-full">
+    <header className="glass sticky top-0 z-50 w-full backdrop-blur-md">
       <nav
         className="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4"
         role="navigation"
@@ -120,7 +120,7 @@ export default function Navbar({ activeTab, onTabChange }: NavbarProps) {
             href={YOUR_RESUME}
             id="nav-resume-btn"
             download
-            className="btn-glow inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white gradient-bg rounded-lg transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            className="glow-card inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white gradient-bg rounded-lg transition-all duration-200 active:translate-y-0 cursor-pointer"
           >
             <IconDownload className="w-3.5 h-3.5" />
             <span>Resume</span>

@@ -77,7 +77,7 @@ export default function Home({ onViewWork, onAbout }: HomeProps) {
           Open to opportunities
         </div>
 
-        <div className="pb-5">
+        <div className="mb-5 btn-glow rounded-xl duration-200">
           <img
             src={MyPic}
             alt="Profile"
@@ -103,7 +103,7 @@ export default function Home({ onViewWork, onAbout }: HomeProps) {
           <button
             id="home-cta-view-work"
             onClick={onViewWork}
-            className="btn-glow inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold text-white gradient-bg rounded-xl transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            className="glow-card inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold text-white gradient-bg rounded-xl transition-all duration-200 hover:-translate-y-2 active:translate-y-0 cursor-pointer"
           >
             View my work
             <IconArrowRight className="w-4 h-4" />
@@ -112,7 +112,7 @@ export default function Home({ onViewWork, onAbout }: HomeProps) {
             href="#section-about"
             id="home-cta-about"
             onClick={(e) => { e.preventDefault(); onAbout(); }}
-            className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold text-ink-light border-2 border-border hover:border-accent hover:text-accent hover:bg-accent/5 rounded-xl transition-all duration-200 cursor-pointer hover:-translate-y-0.5"
+            className="inline-flex items-center gap-2 px-7 py-3.5 text-sm font-bold text-ink-light border-2 border-border hover:border-accent hover:text-accent hover:bg-accent/5 rounded-xl transition-all duration-200 cursor-pointer hover:-translate-y-2"
           >
             About me
           </a>
@@ -122,7 +122,7 @@ export default function Home({ onViewWork, onAbout }: HomeProps) {
           {STATS.map((stat, i) => (
             <div
               key={stat.label}
-              className="anime-init glass-card rounded-2xl p-5 text-left shadow-xs glow-card hover:-translate-y-1 transition-all duration-300 cursor-default flex flex-col items-start group"
+              className="anime-init glass-card rounded-2xl p-5 text-left shadow-xs glow-card hover:-translate-y-5 transition-all duration-300 cursor-default flex flex-col items-start group border border-accent/50 bg-accent/2"
             >
               <div className={`w-10 h-10 rounded-xl ${stat.colorBg} flex items-center justify-center ${stat.colorText} mb-4 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
                 <div className="w-5 h-5 [&>svg]:w-full [&>svg]:h-full">{stat.icon}</div>

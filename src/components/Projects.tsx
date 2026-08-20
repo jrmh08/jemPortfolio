@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { animate, stagger } from 'animejs';
-import { IconExternalLink, IconCode, IconMoreVertical } from './Icons';
+import { IconExternalLink, IconCode } from './Icons';
 
 const GITHUB_USERNAME = 'jrmh08';
 
@@ -73,49 +73,9 @@ function ProjectCard({ project }: { project: Project }) {
   return (
     <article
       id={project.id}
-      className="glass-card rounded-2xl p-6 flex flex-col gap-4 shadow-xs glow-card hover:-translate-y-1 transition-all duration-300 relative group"
+      className="anime-init glass-card rounded-2xl p-6 flex flex-col gap-4 shadow-xs glow-card hover:-translate-y-5 transition-all duration-300 relative group border border-accent/30 bg-accent/1"
       aria-label={project.title}
     >
-      {/* 3-dot menu */}
-      <div className="absolute top-5 right-5 z-10">
-        <button
-          onClick={(e) => { e.stopPropagation(); setOpenMenu(!openMenu); }}
-          className="p-1.5 rounded-lg hover:bg-bg transition-colors text-muted hover:text-ink cursor-pointer"
-          aria-label="Project options"
-        >
-          <IconMoreVertical className="w-5 h-5" />
-        </button>
-
-        {/* Dropdown */}
-        {openMenu && (
-          <div className="absolute right-0 mt-1 w-44 bg-surface border border-border rounded-xl shadow-lg py-1.5 overflow-hidden animate-fade-in">
-            {project.demoUrl && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-ink-light hover:bg-bg transition-colors"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <IconExternalLink className="w-4 h-4 text-muted" />
-                Live Demo
-              </a>
-            )}
-            {project.repoUrl && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2.5 px-4 py-2.5 text-xs font-semibold text-ink-light hover:bg-bg transition-colors"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <IconCode className="w-4 h-4 text-muted" />
-                Source Code
-              </a>
-            )}
-          </div>
-        )}
-      </div>
 
       {/* Header Row: Title and Status */}
       <div className="flex flex-col gap-1 pr-10">
@@ -151,7 +111,7 @@ function ProjectCard({ project }: { project: Project }) {
             target="_blank"
             rel="noopener noreferrer"
             id={`${project.id}-demo-link`}
-            className="flex-1 text-center flex items-center justify-center gap-2 text-sm py-2.5 px-3 gradient-bg btn-glow text-white font-semibold rounded-xl transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+            className="flex-1 text-center flex items-center justify-center gap-2 text-sm py-2.5 px-3 gradient-bg glow-card text-white font-semibold rounded-xl transition-all duration-300 transform active:translate-y-0 cursor-pointer"
           >
             <IconExternalLink className="w-4 h-4" />
             Live

@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 @theme {
   /* Colors - Dark Mode */
@@ -38,7 +37,11 @@
 /* ─── Base ─────────────────────────────────────── */
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { 
+  scroll-behavior: smooth; 
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--color-accent) var(--color-surface);
+}
 
 body {
   font-family: var(--font-body);
@@ -72,10 +75,8 @@ body {
 }
 
 .glass-card {
-  background: rgba(18, 18, 18, 0.6);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 /* ─── Glow Effects ──────────────────────────────── */
@@ -86,17 +87,17 @@ body {
 .glow-card:hover {
   box-shadow:
     0 0 0 1px rgba(13, 122, 95, 0.12),
-    0 8px 32px rgba(13, 122, 95, 0.15),
+    0 8px 32px rgba(13, 122, 95, 0.75),
     0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .btn-glow {
-  box-shadow: 0 4px 20px rgba(13, 122, 95, 0.30);
+  box-shadow: 0 8px 32px rgba(13, 122, 95, 0.75);
   transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .btn-glow:hover {
-  box-shadow: 0 6px 28px rgba(13, 122, 95, 0.45);
+  box-shadow: 0 6px 28px rgba(13, 122, 95, 0.75);
 }
 
 /* ─── Blob Animations ───────────────────────────── */
